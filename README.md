@@ -1,9 +1,7 @@
 # Vendure Qwik Storefront Starter️
 
-
 > [!NOTE]
 > This project is **community-maintained**. For a storefront starter maintained by the Vendure team, see the [Next.js Starter](https://github.com/vendure-ecommerce/nextjs-starter-vendure)
-
 
 An e-commerce storefront for [Vendure](https://www.vendure.io) built with [Qwik](https://qwik.builder.io/) & [Qwik City](https://qwik.builder.io/qwikcity/overview).
 
@@ -94,6 +92,42 @@ pnpm build # or `yarn build`
 ### i18n
 
 The resulting language should match your browser language. You can also override the language by adding ?lang=es to the URL.
+
+## Deployment
+
+### Cloudflare Workers
+
+This starter is configured for [Cloudflare Workers](https://developers.cloudflare.com/workers/) with [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) via `wrangler.toml`. It serves the Qwik SSR entrypoint from `./dist/_worker.js` alongside static assets in `./dist` (with `public/.assetsignore` excluding server-only files from asset uploads).
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/vendurehq/storefront-qwik-starter)
+
+By default, `.env` connects to the read-only Vendure demo API (`https://readonlydemo.vendure.io`). To connect to your own Vendure instance, update the `VITE_VENDURE_*` variables in `.env` or your build environment variables.
+
+To preview the production build locally in the Workers runtime:
+
+```shell
+pnpm build
+pnpm serve
+```
+
+To deploy to Cloudflare Workers from the CLI:
+
+```shell
+pnpm build
+pnpm deploy
+```
+
+You can also connect your Git repository to [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) for automatic deployments on push. For more details on running Qwik on Workers, see the [Qwik on Cloudflare Workers guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/qwik/).
+
+### Cloudflare Pages
+
+Existing Cloudflare Pages adapters (`adapters/cloudflare-pages/vite.config.ts`, `src/entry.cloudflare-pages.tsx`, and `functions/[[path]].ts`) remain supported if you prefer deploying to [Cloudflare Pages](https://developers.cloudflare.com/pages/):
+
+```shell
+pnpm build
+pnpm serve.pages  # preview locally with Wrangler Pages dev
+pnpm deploy.pages # deploy ./dist to Cloudflare Pages
+```
 
 ---
 

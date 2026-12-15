@@ -110,12 +110,15 @@ pnpm build
 pnpm serve
 ```
 
-To deploy to Cloudflare Workers from the CLI:
+To deploy with the project’s Wrangler configuration:
 
 ```shell
+pnpm exec wrangler login
 pnpm build
-pnpm deploy
+pnpm run deploy
 ```
+
+For account commands, install the latest [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/get-started/) with `npm install --global cf@latest`. Run `cf auth login`, then `cf workers list` to see your Workers. Keep using Wrangler for this Qwik build: a static directory deployment skips the SSR Worker.
 
 You can also connect your Git repository to [Cloudflare Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) for automatic deployments on push. For more details on running Qwik on Workers, see the [Qwik on Cloudflare Workers guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/more-web-frameworks/qwik/).
 
